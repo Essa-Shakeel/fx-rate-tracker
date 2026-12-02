@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" style="--accent:#a16207">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FX Rate Tracker · Free Open-Source Calculator</title>
+<meta name="description" content="Live and historical exchange rates (ECB data via Frankfurter) and what your bank's spread costs you.">
+<meta property="og:title" content="FX Rate Tracker">
+<meta property="og:description" content="Live and historical exchange rates (ECB data via Frankfurter) and what your bank's spread costs you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/fx-rate-tracker/">
+<meta property="og:image" content="https://essa-shakeel.github.io/fx-rate-tracker/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/fx-rate-tracker/assets/og.png">
+<meta name="theme-color" content="#a16207">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a16207'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#99 · Everyday Money</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/fx-rate-tracker">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>FX Rate Tracker</h1>
+    <p class="lead">Live and historical exchange rates (ECB data via Frankfurter) and what your bank's spread costs you.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Convert from Canadian dollars</h2>
+      <p class="muted">Rates come from the European Central Bank through Frankfurter. They update on business days.</p>
+      <label class="field"><span>Amount (CAD)</span><input type="number" name="amount" value="2000" min="0" step="any"></label>
+      <label class="field"><span>Currency</span><select name="cur"><option value="USD">US dollar (USD)</option><option value="EUR">Euro (EUR)</option><option value="GBP">Pound sterling (GBP)</option></select></label>
+      <label class="field"><span>Bank spread (%)</span><input type="number" name="spread" value="2" min="0" max="100" step="any"><small>The markup your bank adds to the mid-market rate.</small></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="status" aria-live="polite"></p>
+      <p class="note" id="verdict"></p>
+      <h3>History, CAD to USD</h3>
+      <div id="range"></div>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of the CAD to USD exchange rate over the selected period"></canvas></div>
+      <h3>Period summary</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>The page reads the latest rate with <code>/latest?base=CAD&amp;symbols=USD,EUR,GBP</code> and the history with <code>/{start}..{end}?base=CAD&amp;symbols=USD</code>. A rate is units of foreign currency for 1 CAD, so 0.72 means 1 CAD buys 0.72 USD.</p>
+    <p>Mid-market value is <code>amount x rate</code>. Your bank's rate is <code>rate x (1 - spread / 100)</code>: a 2% spread on 0.7215 gives 0.70707 USD per CAD. The spread cost is the mid-market value less the bank value, the part you give up beyond the market rate.</p>
+    <p>The period summary shows the lowest and highest rate and the change over the period, calculated as last minus first, and the change as a percent of the first rate.</p>
+    <p>Limits: the European Central Bank publishes a reference rate once per business day, around 16:00 Central European Time. Banks quote their own rates, which can differ. Weekends and holidays have no new rate. If the service cannot be reached, the page shows the last rates it saved, or sample rates marked as not live.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/fx-rate-tracker">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

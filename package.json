@@ -1,0 +1,14 @@
+{
+  "name": "fx-rate-tracker",
+  "version": "1.0.0",
+  "description": "Live and historical exchange rates (ECB data via Frankfurter) and what your bank's spread costs you.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/fx-rate-tracker/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

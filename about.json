@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Converts Canadian dollars to USD, EUR or GBP at the latest European Central Bank reference rate",
+    "Shows what your bank's spread takes off the mid-market rate, in dollars",
+    "Charts the CAD to USD rate over 30 days, 1 year or 5 years",
+    "Gives the period low, high, change and change percent",
+    "Saves the last rates in the browser and falls back to labelled sample rates when offline"
+  ],
+  "how": "A rate is units of foreign currency per 1 CAD. The bank rate is `rate x (1 - spread / 100)`. The spread cost is `amount x rate - amount x bank rate`. Period change is `last - first`, and change percent is that divided by `first`. Rates come from the Frankfurter API, which republishes European Central Bank data.",
+  "topics": ["exchange-rates", "currency", "personal-finance"]
+}
